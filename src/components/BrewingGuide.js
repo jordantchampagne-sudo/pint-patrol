@@ -88,10 +88,10 @@ export function BrewingGuide({ theme, visible = true, onClose, onDismiss }) {
     <FloatingSheet visible={visible} title="Brewing Basics and Beyond with Pip-Pip" theme={theme} onClose={onClose} onDismiss={onDismiss} closeLabel="Close brewing guide" footer={
       <View style={styles.controls}>
         <Pressable accessibilityRole="button" accessibilityLabel={beyond ? 'Previous fact or brewing step' : 'Previous brewing step'} accessibilityState={{ disabled: position === 0 || !visible }} disabled={position === 0 || !visible} onPress={previous}
-          style={({ pressed }) => [styles.button, { borderColor: theme.secondaryButton, backgroundColor: theme.secondaryButton }, position === 0 && styles.disabled, pressed && styles.pressed]}>
-          <PrideAccent theme={theme} backgroundColor={theme.secondaryButton} />
-          <Ionicons name="chevron-back" size={20} color="#FFFFFF" accessible={false} />
-          <Text style={styles.nextText}>Prev</Text>
+          style={({ pressed }) => [styles.button, { borderColor: theme.secondaryButton, backgroundColor: theme.secondaryButton }, position === 0 && (theme.prideColors ? { backgroundColor: theme.disabledSurface } : styles.disabled), pressed && styles.pressed]}>
+          <PrideAccent theme={theme} backgroundColor={position === 0 && theme.prideColors ? theme.disabledSurface : theme.secondaryButton} muted={position === 0} />
+          <Ionicons name="chevron-back" size={20} color={position === 0 && theme.prideColors ? theme.textMuted : '#FFFFFF'} accessible={false} />
+          <Text style={[styles.nextText, position === 0 && theme.prideColors && { color: theme.textMuted }]}>Prev</Text>
         </Pressable>
         <Pressable accessibilityRole="button" accessibilityLabel={beyond ? 'Next beer fact' : last ? 'Explore beer facts and historical quotes' : 'Next brewing step'} disabled={!visible} onPress={next}
           style={({ pressed }) => [styles.button, styles.nextButton, { backgroundColor: theme.primaryButton, borderColor: theme.primaryButton }, pressed && styles.pressed]}>

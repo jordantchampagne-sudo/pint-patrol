@@ -55,7 +55,7 @@ export function BeerGlossaryScreen({ navigation, theme }) {
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   portalPreview: { flex: 1, minWidth: 0 },
-  content: { padding: 22 },
+  content: { width: '100%', maxWidth: 520, alignSelf: 'center', padding: 22 },
   header: { marginBottom: 18 },
   prideHeader: { padding: 14, borderRadius: 12 },
   title: { fontSize: 26, fontWeight: '700', marginBottom: 8 },

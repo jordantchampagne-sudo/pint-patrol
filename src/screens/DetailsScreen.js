@@ -1,6 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useState } from 'react';
+import { usePreventRemove } from '@react-navigation/native';
+import { useEffect, useRef, useState } from 'react';
 import {
+  ActivityIndicator,
   Linking,
   Pressable,
   ScrollView,
@@ -18,19 +20,83 @@ import { PrideAccent } from '../components/PrideAccent';
 import { FlagRibbon } from '../components/FlagRibbon';
 import { FloatingSheet } from '../components/FloatingSheet';
 import { countryGreetingLanguages, greetingForCountry, greetingLanguages, nextCountryGreeting } from '../data/greetings';
-import { safeRidesForBrewery } from '../data/safeRides';
+import { breweryCityLocation, breweriesInCity } from '../data/breweryCity';
+import { formatRegionLabel } from '../data/regionLabels';
+import { getBreweries } from '../api/breweryApi';
 
 export function DetailsScreen({ route, navigation, theme }) {
   const [linkError, setLinkError] = useState('');
-  const [rideError, setRideError] = useState('');
   const [greeting, setGreeting] = useState(() => ({ country: '', code: 'en', ...greetingLanguages.en }));
   const [languageSheetOpen, setLanguageSheetOpen] = useState(false);
+  const [cityLoading, setCityLoading] = useState(false);
+  const [cityError, setCityError] = useState('');
+  const [destination, setDestination] = useState(null);
+  const cityRequest = useRef(0);
+  const cityRequestInFlight = useRef(false);
   const { width, height, fontScale } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const compact = width < 600 && height - insets.top - insets.bottom < 850;
   const narrow = width < 360;
   const stackedTitle = width < 300 || fontScale > 1.05;
   const brewery = route.params?.brewery;
+  const fromRandom = Boolean(route.params?.fromRandom && brewery);
+  const cityLocation = breweryCityLocation(brewery);
+  usePreventRemove(fromRandom && !destination, () => {
+    loadCityResults();
+  });
+
+  useEffect(() => () => {
+    cityRequest.current += 1;
+  }, []);
+
+  useEffect(() => {
+    if (!destination) return;
+    if (destination.type === 'search') navigation.goBack();
+    else navigation.replace('Results', destination.params);
+  }, [destination, navigation]);
+
+  async function loadCityResults() {
+    if (cityRequestInFlight.current) return;
+    if (!cityLocation) {
+      setCityError('This brewery is missing a city, region, or country. City results are unavailable.');
+      return;
+    }
+
+    const requestId = ++cityRequest.current;
+    cityRequestInFlight.current = true;
+    setCityError('');
+    setCityLoading(true);
+    try {
+      const { country, region, city } = cityLocation;
+      const breweries = await getBreweries({ country, state: region, city });
+      if (requestId !== cityRequest.current) return;
+      setDestination({
+        type: 'results',
+        params: {
+          breweries: breweriesInCity(breweries, brewery, cityLocation),
+          country,
+          region,
+          city,
+          location: `${city}, ${formatRegionLabel(country, region)}, ${country}`,
+        },
+      });
+    } catch (error) {
+      if (requestId !== cityRequest.current) return;
+      console.warn('Unable to load the random brewery city:', error);
+      setCityError('Could not load breweries in this city. Check your connection and try again.');
+    } finally {
+      if (requestId === cityRequest.current) {
+        cityRequestInFlight.current = false;
+        setCityLoading(false);
+      }
+    }
+  }
+
+  function returnToSearch() {
+    cityRequest.current += 1;
+    setDestination({ type: 'search' });
+  }
+
   const availableLanguages = greeting.country ? countryGreetingLanguages[greeting.country] : [];
   const heading = (
     <View style={styles.backHeading} pointerEvents="none">
@@ -58,7 +124,6 @@ export function DetailsScreen({ route, navigation, theme }) {
     [brewery.city, brewery.state_province].filter(Boolean).join(', '),
     [brewery.postal_code, brewery.country].filter(Boolean).join(' '),
   ].filter(Boolean);
-  const rideServices = safeRidesForBrewery(brewery);
 
   function translateFromFlag(country) {
     setGreeting((current) => nextCountryGreeting(country, current));
@@ -94,20 +159,30 @@ export function DetailsScreen({ route, navigation, theme }) {
     }
   }
 
-  async function openRide(service) {
-    setRideError('');
-    try {
-      await Linking.openURL(service.url);
-    } catch (error) {
-      console.warn('Unable to open safe ride service:', service.name, error);
-      setRideError(`Could not open ${service.name}. Visit ${service.url} in your browser.`);
-    }
-  }
-
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: theme.background }]}>
       <PrideAccent theme={theme} backgroundColor={theme.background} borderRadius={0} />
       <BackBar onBack={() => navigation.goBack()} theme={theme} showFlags compact={compact} centeredTitle narrow={narrow} stackedTitle={stackedTitle} onCountryPress={translateFromFlag} selectedCountry={greeting.country}>{heading}</BackBar>
+      {(cityLoading || Boolean(cityError)) && (
+        <View style={[styles.cityStatus, { backgroundColor: theme.surface, borderColor: theme.border }]}>
+          {cityLoading ? (
+            <View style={styles.cityLoading}>
+              <ActivityIndicator size="small" color={theme.brand} />
+              <Text accessibilityLiveRegion="polite" style={{ color: theme.text }}>Loading city breweries...</Text>
+            </View>
+          ) : (
+            <Text accessibilityRole="alert" style={{ color: theme.text }}>{cityError}</Text>
+          )}
+          {Boolean(cityError) && Boolean(cityLocation) && (
+            <Pressable accessibilityRole="button" onPress={loadCityResults} style={styles.cityAction}>
+              <Text style={{ color: theme.brand }}>Retry city results</Text>
+            </Pressable>
+          )}
+          <Pressable accessibilityRole="button" onPress={returnToSearch} style={styles.cityAction}>
+            <Text style={{ color: theme.brand }}>Back to Search</Text>
+          </Pressable>
+        </View>
+      )}
       <ScrollView contentContainerStyle={[styles.content, compact && styles.compactContent]}>
         <Header
           title="Brewery Details"
@@ -124,7 +199,7 @@ export function DetailsScreen({ route, navigation, theme }) {
         />
         <Text style={[styles.name, compact && styles.compactName, narrow && styles.narrowName, { color: theme.brand }]}>{brewery.name}</Text>
 
-        <View style={[styles.detailsCard, compact && styles.compactDetailsCard, { backgroundColor: theme.surface, borderColor: theme.border }]}>
+        <View style={[styles.detailsCard, { backgroundColor: theme.surface, borderColor: theme.border }]}>
           <PrideAccent theme={theme} backgroundColor={theme.surface} borderRadius={12} />
           <View style={[styles.detailRow, compact && styles.compactDetailRow, { borderBottomColor: theme.border }]}>
             <Text style={[styles.detailLabel, { color: theme.greenLight }]}>Type</Text>
@@ -179,11 +254,13 @@ export function DetailsScreen({ route, navigation, theme }) {
               styles.websiteButton,
               compact && styles.compactWebsiteButton,
               { backgroundColor: theme.primaryButton },
-              !brewery.website_url && styles.disabledButton,
+              !brewery.website_url && (theme.prideColors
+                ? { backgroundColor: theme.disabledSurface }
+                : styles.disabledButton),
               pressed && brewery.website_url && styles.pressed,
             ]}
           >
-            <PrideAccent theme={theme} backgroundColor={theme.primaryButton} muted={!brewery.website_url} />
+            <PrideAccent theme={theme} backgroundColor={!brewery.website_url && theme.prideColors ? theme.disabledSurface : theme.primaryButton} muted={!brewery.website_url} />
             <Text style={styles.websiteText}>
               {brewery.website_url ? 'Website' : 'Website unavailable'}
             </Text>
@@ -196,34 +273,19 @@ export function DetailsScreen({ route, navigation, theme }) {
           </Pressable>
         </View>
 
-        <View style={[styles.rideCard, { backgroundColor: theme.surface, borderColor: theme.border }]}>
-          <PrideAccent theme={theme} backgroundColor={theme.surface} borderRadius={12} />
-          <View style={styles.rideHeading}>
-            <Ionicons name="car-outline" size={22} color={theme.brand} accessible={false} />
-            <Text accessibilityRole="header" style={[styles.rideTitle, { color: theme.brand }]}>Get home safely</Text>
-          </View>
-          <Text style={[styles.rideText, { color: theme.text }]}>
-            If you have been drinking or are impaired, do not drive. Choose a sober driver, taxi, rideshare, public transport, or someone you trust.
-          </Text>
-          {rideServices.length > 0 ? (
-            <>
-              <Text style={[styles.rideNote, { color: theme.textMuted }]}>Local options for {brewery.city}; check availability, fares, and accessibility with the provider.</Text>
-              {rideServices.map((service) => (
-                <View key={service.url} style={styles.rideService}>
-                  <Pressable accessibilityRole="link" accessibilityLabel={`Open ${service.name} website`} onPress={() => openRide(service)} style={styles.rideLink}>
-                    <Text style={[styles.rideLinkText, { color: theme.brand }]}>{service.name}</Text>
-                    <Ionicons name="open-outline" size={16} color={theme.brand} accessible={false} />
-                  </Pressable>
-                  <Text style={[styles.rideNote, { color: theme.textMuted }]}>{service.description}</Text>
-                </View>
-              ))}
-              <Text style={[styles.rideNote, { color: theme.textMuted }]}>Independent services, not endorsements. Links open external websites.</Text>
-            </>
-          ) : (
-            <Text style={[styles.rideNote, { color: theme.textMuted }]}>No verified local ride links are listed for this brewery yet. Ask the venue about local options.</Text>
-          )}
-          {Boolean(rideError) && <Text accessibilityRole="alert" style={[styles.linkError, { color: theme.danger }]}>{rideError}</Text>}
-        </View>
+        <Pressable
+          accessibilityRole="link"
+          accessibilityLabel="Please don't drink and drive. View local ride resources"
+          onPress={() => navigation.navigate('SafeRides', {
+            country: brewery.country,
+            region: brewery.state_province,
+            city: brewery.city,
+          })}
+          style={({ pressed }) => [styles.rideLink, pressed && styles.pressed]}
+        >
+          <Text style={[styles.rideReminder, { color: theme.text }]}>Please don&apos;t drink and drive</Text>
+          <Text style={[styles.rideLinkText, { color: theme.brand }]}>View local ride resources</Text>
+        </Pressable>
 
         <Text style={[styles.attribution, compact && styles.compactAttribution, { color: theme.raspberryPale }]}>
           Data provided by Open Brewery DB
@@ -278,14 +340,12 @@ export function DetailsScreen({ route, navigation, theme }) {
 }
 
 const styles = StyleSheet.create({
-  rideCard: { borderWidth: 1, borderRadius: 12, padding: 14, marginTop: 12 },
-  rideHeading: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 6 },
-  rideTitle: { fontSize: 17, fontWeight: '700' },
-  rideText: { fontSize: 14, lineHeight: 20 },
-  rideNote: { fontSize: 12, lineHeight: 18, marginTop: 6 },
-  rideService: { marginTop: 4 },
-  rideLink: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 5 },
-  rideLinkText: { fontSize: 14, fontWeight: '700', textDecorationLine: 'underline', flexShrink: 1 },
+  cityStatus: { borderWidth: 1, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8, marginBottom: 8 },
+  cityLoading: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  cityAction: { minHeight: 44, justifyContent: 'center' },
+  rideLink: { minHeight: 44, alignSelf: 'center', justifyContent: 'center', marginTop: 8 },
+  rideReminder: { fontSize: 14, textAlign: 'center' },
+  rideLinkText: { fontSize: 14, fontWeight: '700', textAlign: 'center', textDecorationLine: 'underline', marginTop: 2 },
   safeArea: {
     flex: 1,
     backgroundColor: theme.background,
@@ -315,7 +375,6 @@ const styles = StyleSheet.create({
   compactContent: { paddingBottom: 8 },
   compactName: { fontSize: 18, marginTop: 8, marginBottom: 6 },
   narrowName: { fontSize: 16 },
-  compactDetailsCard: { padding: 12 },
   compactDetailRow: { paddingVertical: 6 },
   compactWebsiteButton: { height: 44, marginTop: 8 },
   compactAttribution: { marginTop: 8 },
@@ -333,7 +392,7 @@ const styles = StyleSheet.create({
     borderColor: theme.border,
     borderRadius: 12,
     backgroundColor: theme.surface,
-    padding: 16,
+    padding: 14,
   },
   detailRow: {
     borderBottomWidth: 1,

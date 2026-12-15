@@ -115,7 +115,7 @@ export const magicTheme = {
   green: '#36AA8E',
   greenLight: '#83E0B4',
   mascotSky: '#33205A',
-  mascotSkyIcon: 'pentacle',
+  mascotSkyIcon: 'rainbow-moon',
   mascotSkyIconColor: '#33205A',
   prideColors: ['#E40303', '#FF8C00', '#FFED00', '#008026', '#24408E', '#732982'],
   mascotPrideChevron: ['#000000', '#784F17', '#5BCEFA', '#F5A9B8', '#FFFFFF'],

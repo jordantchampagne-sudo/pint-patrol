@@ -93,10 +93,10 @@ const styles = StyleSheet.create({
   homeContainer: {
     marginBottom: 28,
   },
-  compactContainer: { marginBottom: 6 },
+  compactContainer: { marginBottom: 2 },
   compactDetailsContainer: { marginBottom: 8 },
   compactTitle: { fontSize: 22 },
-  compactName: { fontSize: 24, marginBottom: 4 },
+  compactName: { fontSize: 24, marginBottom: 0 },
   compactIconCircle: { width: 44, height: 44, borderRadius: 22 },
   compactTagline: { fontSize: 15 },
   logoRow: {

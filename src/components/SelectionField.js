@@ -248,7 +248,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  compactField: { minHeight: 44, paddingVertical: 6, marginBottom: 6 },
+  compactField: { minHeight: 44, paddingVertical: 6, marginBottom: 1 },
   compactRow: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8, marginRight: 8 },
   compactLabel: { fontSize: 12, fontWeight: '700', flex: 1, minWidth: 0 },
   compactValueRow: { width: '35%', flexShrink: 0, flexDirection: 'row', alignItems: 'center', minWidth: 0, overflow: 'hidden' },

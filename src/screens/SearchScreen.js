@@ -15,7 +15,7 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { getBreweries, getMeta, getRandomBrewery } from '../api/breweryApi';
 import { Header } from '../components/Header';
 import { PintFacts } from '../components/PintFacts';
-import { PentacleIcon } from '../components/PentacleIcon';
+import { RainbowMoon } from '../components/RainbowMoon';
 import { PrideAccent } from '../components/PrideAccent';
 import { SelectionField } from '../components/SelectionField';
 import { useApiData } from '../hooks/useApiData';
@@ -215,7 +215,7 @@ export function SearchScreen({
         throw new Error('No open brewery was returned');
       }
 
-      navigation.navigate('Details', { brewery });
+      navigation.navigate('Details', { brewery, fromRandom: true });
     } catch (_error) {
       setActionError('Could not load a random brewery. Please try again.');
     } finally {
@@ -246,7 +246,7 @@ export function SearchScreen({
               { id: 'light', label: 'Light', icon: 'sunny-outline' },
               { id: 'dark', label: 'Dark', icon: 'moon-outline' },
               { id: 'classic', label: 'Classic', icon: 'beer-outline' },
-              { id: 'magic', label: 'Magick', icon: 'pentacle' },
+              { id: 'magic', label: 'Community' },
             ].map((option) => {
               const selected = themeMode === option.id;
               return (
@@ -259,6 +259,7 @@ export function SearchScreen({
                   onPress={() => onThemeModeChange(option.id)}
                   style={({ pressed }) => [
                     styles.themeOption,
+                    option.id === 'magic' && styles.communityThemeOption,
                     compactThemeOptions && styles.compactThemeOption,
                     wrapThemeOptions && styles.wrappedThemeOption,
                     selected && [
@@ -270,7 +271,7 @@ export function SearchScreen({
                 >
                   {selected && <PrideAccent theme={theme} backgroundColor={theme.surface} borderRadius={17} />}
                   {option.id === 'magic' ? (
-                    <PentacleIcon size={compactThemeOptions ? 13 : 15} color={selected ? theme.raspberryPale : theme.textMuted} />
+                    <RainbowMoon size={compactThemeOptions ? 13 : 15} />
                   ) : (
                     <Ionicons
                       name={option.icon}
@@ -373,10 +374,12 @@ export function SearchScreen({
             compact && styles.compactButton,
             { backgroundColor: theme.primaryButton },
             pressed && styles.buttonPressed,
-            searchDisabled && styles.buttonDisabled,
+            searchDisabled && (theme.prideColors
+              ? { backgroundColor: theme.disabledSurface }
+              : styles.buttonDisabled),
           ]}
         >
-          <PrideAccent theme={theme} backgroundColor={theme.primaryButton} />
+          <PrideAccent theme={theme} backgroundColor={searchDisabled && theme.prideColors ? theme.disabledSurface : theme.primaryButton} muted={searchDisabled} />
           {searchLoading ? (
             <ActivityIndicator color="#FFFFFF" />
           ) : (
@@ -397,10 +400,12 @@ export function SearchScreen({
             compact && styles.compactRandomButton,
             { backgroundColor: theme.secondaryButton },
             pressed && styles.buttonPressed,
-            randomLoading && styles.buttonDisabled,
+            randomLoading && (theme.prideColors
+              ? { backgroundColor: theme.disabledSurface }
+              : styles.buttonDisabled),
           ]}
         >
-          <PrideAccent theme={theme} backgroundColor={theme.secondaryButton} />
+          <PrideAccent theme={theme} backgroundColor={randomLoading && theme.prideColors ? theme.disabledSurface : theme.secondaryButton} muted={randomLoading} />
           {randomLoading ? (
             <ActivityIndicator color="#FFFFFF" />
           ) : (
@@ -455,7 +460,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   themeOption: {
-    flex: 1,
+    flex: 0.85,
     height: 34,
     borderWidth: 1,
     borderColor: 'transparent',
@@ -466,6 +471,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 3,
   },
+  communityThemeOption: { flexGrow: 1.45 },
   themeOptionSelected: {
     borderWidth: 1,
   },
@@ -504,11 +510,11 @@ const styles = StyleSheet.create({
     paddingTop: 24,
     paddingBottom: 24,
   },
-  compactContent: { paddingTop: 6, paddingBottom: 8 },
-  compactThemeRow: { marginBottom: 4 },
+  compactContent: { paddingTop: 0, paddingBottom: 0 },
+  compactThemeRow: { marginBottom: 0 },
   compactButton: { height: 44 },
-  compactRandomButton: { marginTop: 4 },
-  compactAttributionContainer: { paddingTop: 10 },
+  compactRandomButton: { marginTop: 2 },
+  compactAttributionContainer: { paddingTop: 0 },
   desktopAttributionContainer: { flexGrow: 0 },
   initialLoading: {
     flexDirection: 'row',

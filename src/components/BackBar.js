@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { PentacleIcon } from './PentacleIcon';
+import { RainbowMoon } from './RainbowMoon';
 import { PrideAccent } from './PrideAccent';
 import { FlagRibbon } from './FlagRibbon';
 
@@ -39,8 +39,8 @@ export function BackBar({ onBack, theme, children, showFlags = false, compact = 
           <PrideAccent theme={theme} backgroundColor={theme.surface} />
           <Ionicons name="arrow-back" size={iconSize} color={color} />
           <Text style={[styles.text, narrow && styles.narrowText, { color }]}>Back</Text>
-          {theme.mascotSkyIcon === 'pentacle' ? (
-            <PentacleIcon size={iconSize} color={color} />
+          {theme.mascotSkyIcon === 'rainbow-moon' ? (
+            <RainbowMoon size={iconSize} />
           ) : icon ? (
             <Ionicons name={icon} size={iconSize} color={color} accessible={false} />
           ) : null}
@@ -52,13 +52,13 @@ export function BackBar({ onBack, theme, children, showFlags = false, compact = 
 }
 
 const styles = StyleSheet.create({
-  bar: { width: '100%', maxWidth: 560, alignSelf: 'center', paddingHorizontal: 22, paddingVertical: 8, borderBottomWidth: 1 },
+  bar: { width: '100%', maxWidth: 520, alignSelf: 'center', paddingHorizontal: 22, paddingVertical: 8, borderBottomWidth: 1 },
   fullWidthBar: { maxWidth: '100%' },
   flagBar: { borderBottomWidth: 0 },
   compactBar: { paddingVertical: 6 },
   compactDivider: { marginTop: 6, marginBottom: 6 },
   flagDivider: { borderBottomWidth: 1, marginTop: 10, marginBottom: 8 },
-  row: { width: '100%' },
+  row: { width: '100%', maxWidth: 476, alignSelf: 'center' },
   centeredRow: { minHeight: 48, alignItems: 'center', justifyContent: 'center' },
   floatingButton: { position: 'absolute', left: 0, top: 0 },
   narrowButton: { paddingHorizontal: 6, gap: 4 },

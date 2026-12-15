@@ -43,7 +43,7 @@ export function FlagRibbon({ theme, compact = false, flanking = false, selectedC
           {children}
           <View style={[styles.side, compact && styles.compactSide]}>{sides.slice(split).map(renderFlag)}</View>
         </View>
-        <View style={styles.bottomFlag}>{renderFlag(center)}</View>
+        <View style={[styles.bottomFlag, compact && styles.compactBottomFlag]}>{renderFlag(center)}</View>
       </View>
     );
   }
@@ -60,13 +60,14 @@ const styles = StyleSheet.create({
   cell: { width: 44, height: 20, alignItems: 'center', justifyContent: 'center' },
   countryFlag: { aspectRatio: flagAspectRatio, borderWidth: 1, borderRadius: 2, borderColor: '#202A2E', backgroundColor: 'transparent', overflow: 'hidden' },
   compactFlag: { width: 34, height: 14 },
-  miniFlag: { width: 26, height: 12 },
+  miniFlag: { width: 21, height: 12 },
   touchFlag: { width: 44, height: 44 },
   arrangement: { width: '100%', alignItems: 'center' },
   flankingRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 12 },
-  side: { width: 140, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 4 },
-  compactSide: { width: 84, gap: 3 },
+  side: { width: 140, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 4, flexShrink: 1 },
+  compactSide: { width: 90, gap: 2 },
   bottomFlag: { marginTop: 4 },
+  compactBottomFlag: { marginTop: 0 },
   image: { width: '100%', height: '100%' },
   pressed: { opacity: 0.65 },
 });

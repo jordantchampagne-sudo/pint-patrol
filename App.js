@@ -17,6 +17,7 @@ import { SearchScreen } from './src/screens/SearchScreen';
 import { AlcoholSupportScreen } from './src/screens/AlcoholSupportScreen';
 import { BeerGlossaryScreen } from './src/screens/BeerGlossaryScreen';
 import { CommunityResourcesScreen } from './src/screens/CommunityResourcesScreen';
+import { SafeRidesScreen } from './src/screens/SafeRidesScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -64,6 +65,9 @@ export default function App() {
             </Stack.Screen>
             <Stack.Screen name="CommunityResources">
               {(props) => <CommunityResourcesScreen {...props} theme={activeTheme} />}
+            </Stack.Screen>
+            <Stack.Screen name="SafeRides">
+              {(props) => <SafeRidesScreen {...props} theme={activeTheme} />}
             </Stack.Screen>
             <Stack.Screen
               name="AlcoholSupport"

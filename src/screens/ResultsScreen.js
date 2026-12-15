@@ -10,7 +10,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BreweryCard } from '../components/BreweryCard';
 import { BackBar } from '../components/BackBar';
@@ -32,8 +32,10 @@ export function ResultsScreen({ route, navigation, theme }) {
   const backgroundBlocked = brewingOpen || brewingClosing;
   const [cardLayout, setCardLayout] = useState({ key: '', height: 0 });
   const listRef = useRef(null);
-  const { width, fontScale } = useWindowDimensions();
+  const { width, height, fontScale } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
   const compact = width < 600;
+  const compactBack = compact && height - insets.top - insets.bottom < 850;
   const cardWidth = Math.min(width - 44, 476);
   const layoutKey = `${cardWidth}:${fontScale}:${compact}`;
   const cardHeight = cardLayout.key === layoutKey ? cardLayout.height : 0;
@@ -60,7 +62,7 @@ export function ResultsScreen({ route, navigation, theme }) {
       <PrideAccent theme={theme} backgroundColor={theme.background} borderRadius={0} />
       <View style={styles.background} pointerEvents={backgroundBlocked ? 'none' : 'auto'}
         accessibilityElementsHidden={backgroundBlocked} importantForAccessibility={backgroundBlocked ? 'no-hide-descendants' : 'auto'} aria-hidden={backgroundBlocked}>
-      <BackBar onBack={() => navigation.goBack()} theme={theme} showFlags compact={compact} centeredTitle={compact} narrow={width < 360} stackedTitle={width < 300 || fontScale > 1.05}>
+      <BackBar onBack={() => navigation.goBack()} theme={theme} showFlags compact={compactBack} centeredTitle={compact} narrow={width < 360} stackedTitle={width < 300 || fontScale > 1.05}>
         {compact && <View style={styles.backHeading} pointerEvents="none">
           <Text style={[styles.backTitle, width < 360 && styles.narrowBackTitle, { color: theme.brand }]}>Pint Patrol</Text>
           <Text style={[styles.backSubtitle, { color: theme.text }]}>Brewery Results</Text>
@@ -147,9 +149,11 @@ export function ResultsScreen({ route, navigation, theme }) {
           </>
         )}
 
-        <Header title="Brewery Results" theme={theme} showPip compact={compact} showTitles={false} onPipPress={openBrewingGuide} onSpeechPress={openBrewingGuide}
-          speechText="I was born in a brewery! Tap me to behold Brewing Basics and Beyond!"
-          speechActionHint="Opens ten brewing steps followed by industry facts and historical quotes." />
+        <View style={styles.pipGuide}>
+          <Header title="Brewery Results" theme={theme} showPip compact={compact} showTitles={false} onPipPress={openBrewingGuide} onSpeechPress={openBrewingGuide}
+            speechText="I was born in a brewery! Tap me to behold Brewing Basics and Beyond!"
+            speechActionHint="Opens ten brewing steps followed by industry facts and historical quotes." />
+        </View>
       </ScrollView>
       <View>
         <Pressable accessibilityRole="link" accessibilityLabel="Community and accessibility resources" disabled={backgroundBlocked}
@@ -203,6 +207,7 @@ const styles = StyleSheet.create({
   },
   scrollView: { flex: 1 },
   breweryList: { flexGrow: 0, flexShrink: 0 },
+  pipGuide: { marginTop: 10 },
   cardMeasurement: { position: 'absolute', top: 0, left: 0, opacity: 0 },
   location: {
     textAlign: 'center',

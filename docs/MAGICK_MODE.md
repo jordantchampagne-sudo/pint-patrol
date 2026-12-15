@@ -1,8 +1,8 @@
-# Magick mode and Pride flag guide
+# Community mode and Pride flag guide
 
 [Back to README](../README.md)
 
-Magick is Pint Patrol's optional purple-and-gold theme, with rainbow accents, Pip-Pip, and upright pentacles. Pride flags express inclusion; they do not imply that these communities share a religion, drink alcohol, or endorse this app.
+Community is Pint Patrol's optional purple-and-gold theme, with rainbow accents, Pip-Pip, and a rainbow crescent moon. Pride flags express inclusion; they do not imply that these communities share a religion, drink alcohol, or endorse this app.
 
 ## Shared layout across modes
 
@@ -15,11 +15,11 @@ Pip-Pip uses **they/them** pronouns. They are a friendly pint mascot, not a pers
 | Light | Light surfaces, teal headings, purple accents | Sun | 23 country flags |
 | Dark | Charcoal surfaces, green headings, pink accents | Moon | 23 country flags |
 | Classic | Cream surfaces, brown headings, amber accents | Beer mug | 23 country flags |
-| Magick | Purple surfaces, gold headings, rainbow decorations | Upright pentacle | 23 Pride flags |
+| Community | Purple surfaces, gold headings, rainbow decorations | Rainbow crescent moon | 23 Pride flags |
 
-Text roles and navigation remain consistent. Magick adds decorations, not a different meaning for ordinary labels or buttons. Alcohol Support deliberately stays neutral, without Pride flags or theme symbols.
+Text roles and navigation remain consistent. Community adds decorations, not a different meaning for ordinary labels or buttons. Alcohol Support deliberately stays neutral, without Pride flags or theme symbols.
 
-Search, Results, Details, and Glossary display all 23 flags. Search places 11 on each side of the beer logo and Progress centrally below in Magick. Other modes use country flags, centring the selected country or the first listed country before selection. Results, Details, and Glossary wrap flags in the Back area. Country images retain their individual PNG aspect ratios, without stretching, cropping, or artificial white backing.
+Search, Results, Details, and Glossary display all 23 flags. Search places 11 on each side of the beer logo and Progress centrally below in Community. Other modes use country flags, centring the selected country or the first listed country before selection. Results, Details, and Glossary wrap flags in the Back area. Country images retain their individual PNG aspect ratios, without stretching, cropping, or artificial white backing.
 
 ### Pip-Pip's greeting languages
 
@@ -232,11 +232,11 @@ Sources and community pages checked December 12, 2026. Most colour explanations 
 
 ## Community resources in the app
 
-In every mode, Results has a **Community & accessibility resources** link beside the direct Alcohol Support destination. The same page offers **LGBTQIA+** and **Disability & accessibility** categories, using the searched country, province/state, and city without another dropdown. Magick retains its palette, Pride frames, all 23 flags, Pip-Pip's portal, and pentacle Back button; support access never depends on the colour theme.
+In every mode, Results has a **Community & accessibility resources** link beside the direct Alcohol Support destination. The same page offers **LGBTQIA+** and **Disability & accessibility** categories, using the searched country, province/state, and city without another dropdown. Community retains its palette, Pride frames, all 23 flags, and Pip-Pip's portal; its Back button uses a rainbow crescent moon. Support access never depends on the colour theme.
 
 Disability coverage includes Canada disability benefits, the ADA National Network (US), Scope (England/Wales), People with Disability Australia, and the International Disability Alliance. No provincial/local disability directory is bundled yet. Missing coverage is stated explicitly; links are informational, not personal legal/medical advice or emergency services.
 
-Results lets you tap Pip-Pip's magnifying glass or "Brewing Basics and Beyond!" speech bubble to open a floating guide. Ten brewing steps lead into 101 dated, source-backed industry/history entries and public-domain quotes; Next cycles through them while the step counter stays at 10. Prev returns through facts or brewing steps, and Done closes at any time. Magick retains rainbow sheet/button/icon frames and Pip-Pip's portal and varied speaker gestures; reduced motion disables gestures. The Results background is blocked while the sheet is open, and the guide is never nested inside a resource link. This is generic educational content, not a claim about a particular brewery's production methods or a drinking recommendation.
+Results lets you tap Pip-Pip's magnifying glass or "Brewing Basics and Beyond!" speech bubble to open a floating guide. Ten brewing steps lead into 101 dated, source-backed industry/history entries and public-domain quotes; Next cycles through them while the step counter stays at 10. Prev returns through facts or brewing steps, and Done closes at any time. Community retains rainbow sheet/button/icon frames and Pip-Pip's portal and varied speaker gestures; reduced motion disables gestures. The Results background is blocked while the sheet is open, and the guide is never nested inside a resource link. This is generic educational content, not a claim about a particular brewery's production methods or a drinking recommendation.
 
 Initial verified national coverage is Canada (pflag Canada), the United States (PFLAG), the United Kingdom (Stonewall), and Australia (QLife). Provincial/state entries cover Alberta (Skipping Stone), British Columbia (QMUNITY), Ontario (Rainbow Health Ontario), and New South Wales (ACON). Centre for Sexuality is labelled specifically for Calgary. International/online entries are ILGA World, AVEN, and AUREA.
 

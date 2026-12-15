@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
     borderColor: defaultTheme.border,
     borderRadius: 12,
     backgroundColor: defaultTheme.surface,
-    padding: 18,
+    padding: 14,
   },
   typeBadge: {
     alignSelf: 'flex-start',

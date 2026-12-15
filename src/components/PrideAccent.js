@@ -5,12 +5,12 @@ export function PrideAccent({ theme, backgroundColor, circular = false, borderRa
   const radius = circular ? 999 : borderRadius;
   return (
     <View
-      style={[styles.frame, { borderRadius: radius }, muted && styles.muted]}
+      style={[styles.frame, { borderRadius: radius }]}
       pointerEvents="none"
       accessible={false}
       importantForAccessibility="no-hide-descendants"
     >
-      <View style={styles.colors}>
+      <View style={[styles.colors, muted && styles.muted]}>
         {theme.prideColors.map((color) => (
           <View key={color} style={{ flex: 1, backgroundColor: color }} />
         ))}

@@ -1,8 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Animated, StyleSheet, View } from 'react-native';
-import { PentacleIcon } from './PentacleIcon';
 import { PrideAccent } from './PrideAccent';
 import { PrideChevron } from './PrideFlag';
+import { RainbowMoon } from './RainbowMoon';
 
 const speakerPoses = {
   welcome: { left: 65, right: -65, leftX: 0, rightX: 0, y: -3 },
@@ -22,8 +22,10 @@ export function PipBackdrop({ theme, compact = false, height = compact ? 56 : 70
       {showGround && <View style={[styles.ground, { height: groundHeight, backgroundColor: theme.mascotGround }]}>
         {theme.mascotTransColors?.map((color, index) => <View key={index} style={{ flex: 1, backgroundColor: color }} />)}
       </View>}
-      {theme.mascotSkyIcon === 'pentacle' ? (
-        <View style={symbolStyle}><PentacleIcon size={compact ? 22 : 26} color={theme.mascotSkyIconColor} backgroundColor="#FFF6FF" /></View>
+      {theme.mascotSkyIcon === 'rainbow-moon' ? (
+        <View style={symbolStyle}>
+          <RainbowMoon size={compact ? 22 : 26} />
+        </View>
       ) : <Ionicons name={theme.mascotSkyIcon} size={compact ? 18 : 22} color={theme.mascotSkyIconColor} style={symbolStyle} accessible={false} />}
     </View>
   );

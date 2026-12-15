@@ -176,7 +176,7 @@ export function AlcoholSupportScreen({ navigation, route, themeMode }) {
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   navigationBar: { width: '100%', maxWidth: 560, alignSelf: 'center', paddingHorizontal: 22, paddingVertical: 8, borderBottomWidth: 1 },
-  content: { width: '100%', maxWidth: 560, alignSelf: 'center', padding: 18 },
+  content: { width: '100%', maxWidth: 520, alignSelf: 'center', paddingHorizontal: 22, paddingVertical: 18 },
   title: { fontSize: 24, fontWeight: '700', marginBottom: 8 },
   heading: { fontSize: 16, fontWeight: '600', marginBottom: 4 },
   paragraph: { fontSize: 15, lineHeight: 22, marginBottom: 8 },
