@@ -128,7 +128,9 @@ export const magicTheme = {
 export const countryFlags = {
   Australia: require('../assets/flags/au.png'),
   Austria: require('../assets/flags/at.png'),
+  Bahamas: require('../assets/flags/bs.png'),
   Belgium: require('../assets/flags/be.png'),
+  Bermuda: require('../assets/flags/bm.png'),
   Canada: require('../assets/flags/ca.png'),
   England: require('../assets/flags/gb-eng.png'),
   Finland: require('../assets/flags/fi.png'),

@@ -1,4 +1,4 @@
-import { StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 import { flagAspectRatio } from '../theme';
 
 const flags = {
@@ -25,6 +25,8 @@ const flags = {
   demiromantic: { label: 'Demiromantic', colors: ['#FFFFFF', '#3DA542', '#A3A3A3'], weights: [3, 1, 3], triangle: true },
   aroace: { label: 'Aroace', colors: ['#E28C00', '#ECCD00', '#FFFFFF', '#62AEDC', '#203856'] },
   bigender: { label: 'Bigender', colors: ['#C479A2', '#EDA5CD', '#D7BEE6', '#FFFFFF', '#D7BEE6', '#9AC7E8', '#6D82D1'] },
+  twoSpirit: { label: 'Two-Spirit', colors: null },
+  demigender: { label: 'Demigender', colors: ['#7F7F7F', '#C4C4C4', '#FCF4A4', '#FFFFFF', '#FCF4A4', '#C4C4C4', '#7F7F7F'] },
 };
 
 export const prideFlagTypes = ['lesbian', 'trans', 'pansexual', 'progress', 'bisexual', 'nonbinary'];
@@ -64,7 +66,9 @@ export function PrideFlag({ type, theme, compact = false, mini = false }) {
       accessibilityRole="image"
       accessibilityLabel={`${flag.label} Pride flag`}
     >
-      {colors.map((color, index) => (
+      {type === 'twoSpirit' ? (
+        <Image source={require('../../assets/flags/two-spirit.png')} style={styles.image} resizeMode="stretch" />
+      ) : colors.map((color, index) => (
         <View key={index} style={{ flex: flag.weights?.[index] ?? 1, backgroundColor: color }} />
       ))}
       {type === 'progress' && (
@@ -94,5 +98,6 @@ const styles = StyleSheet.create({
   flag: { aspectRatio: flagAspectRatio, height: 20, borderWidth: 1, borderColor: '#FFF6FF', borderRadius: 2, overflow: 'hidden' },
   compactFlag: { height: 14 },
   miniFlag: { height: 12 },
+  image: { width: '100%', height: '100%' },
   verticalFlag: { flexDirection: 'row' },
 });

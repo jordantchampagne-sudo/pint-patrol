@@ -12,18 +12,18 @@ Pip-Pip uses **they/them** pronouns. They are a friendly pint mascot, not a pers
 
 | Mode | Palette | Back symbol | Results and Details flags |
 | --- | --- | --- | --- |
-| Light | Light surfaces, teal headings, purple accents | Sun | 23 country flags |
-| Dark | Charcoal surfaces, green headings, pink accents | Moon | 23 country flags |
-| Classic | Cream surfaces, brown headings, amber accents | Beer mug | 23 country flags |
-| Community | Purple surfaces, gold headings, rainbow decorations | Rainbow crescent moon | 23 Pride flags |
+| Light | Light surfaces, teal headings, purple accents | Sun | 25 country flags |
+| Dark | Charcoal surfaces, green headings, pink accents | Moon | 25 country flags |
+| Classic | Cream surfaces, brown headings, amber accents | Beer mug | 25 country flags |
+| Community | Purple surfaces, gold headings, rainbow decorations | Rainbow crescent moon | 25 Pride flags |
 
 Text roles and navigation remain consistent. Community adds decorations, not a different meaning for ordinary labels or buttons. Alcohol Support deliberately stays neutral, without Pride flags or theme symbols.
 
-Search, Results, Details, and Glossary display all 23 flags. Search places 11 on each side of the beer logo and Progress centrally below in Community. Other modes use country flags, centring the selected country or the first listed country before selection. Results, Details, and Glossary wrap flags in the Back area. Country images retain their individual PNG aspect ratios, without stretching, cropping, or artificial white backing.
+Search, Results, Details, and Glossary display all 25 flags. Search places 12 on each side of the beer logo and Progress centrally below in Community. Other modes use country flags, centring the selected country or the first listed country before selection. Results, Details, and Glossary wrap flags in the Back area. Flag images are displayed in a consistent 3:2 frame and may be stretched.
 
 ### Pip-Pip's greeting languages
 
-On Details, Pip-Pip says "I got one for both of us! Cheers!" and invites you to "Tap my bubble! I know a few languages." Tapping the bubble opens a sheet containing all 23 country flags in every mode, without replacing the screen's themed decorations.
+On Details, Pip-Pip says "I got one for both of us! Cheers!" and invites you to "Tap my bubble! I know a few languages." Tapping the bubble opens a sheet containing all 25 country flags in every mode, without replacing the screen's themed decorations.
 
 Flags and languages have a many-to-many relationship: Canada offers English and French, French is also available through France and Belgium, and Belgium additionally offers Dutch and German. Repeated flag taps cycle available languages; explicit language buttons let you choose directly. English is always available as the original UI copy. The sheet's flag targets are at least 44 points high and wide.
 
@@ -32,17 +32,17 @@ The 17 starter translations cover the greeting and toast only, work offline, and
 ## Reading this guide
 
 - The catalogue follows the order in the app's [flag renderer](../src/components/PrideFlag.js).
-- The 23 Pride flags match the **number** of bundled country flags. They are not paired with countries or languages.
+- The 25 Pride flags match the **number** of bundled country flags. They are not paired with countries or languages.
 - This is not an exhaustive list of queer identities or flags, and order does not indicate importance.
 - Identity definitions can overlap. People's own labels and explanations take precedence.
 - Sexual attraction, romantic attraction, gender identity, and variations of sex characteristics are different concepts.
-- These are compact native-view interpretations of flag designs, not downloaded official artwork. Colours and proportions may differ slightly.
+- Most are compact native-view interpretations of flag designs. Two-Spirit uses bundled artwork. Colours and proportions may differ slightly.
 - Stripe meanings below are commonly cited interpretations, not universal rules. Where meanings or variants are uncertain, this guide says so.
 - Community links are informational, not endorsements or partnerships. A broader community organisation is identified as such; it is not presented as a dedicated organisation for every individual identity.
 
 Sources and community pages checked December 12, 2026. Most colour explanations are supported by the [UBC Equity & Inclusion flag guide](https://equity.ubc.ca/pride-flags/). The [Bradbury-Sullivan LGBT Community Center guide](https://bradburysullivancenter.org/education-advocacy/pride-flags/) provides community-based explanations of many represented identities.
 
-## All 23 flags
+## All 25 flags
 
 ### 1. Sunset lesbian (`lesbian`)
 
@@ -230,9 +230,25 @@ Sources and community pages checked December 12, 2026. Most colour explanations 
 
 **Learn/connect:** [Secondary flag overview](https://globalio.app/identity/pride-and-lgbtq/); [pflag Canada](https://pflagcanada.ca/) for broader support.
 
+### 24. Two-Spirit (`twoSpirit`)
+
+**Represents:** Some Indigenous people use Two-Spirit to describe their gender, sexuality, spirituality, or community roles. Meanings and traditions vary by person and Nation; it is not a label for non-Indigenous people.
+
+**App design:** A rainbow flag with two feathers, using [Yellow Dog Man Studios' Two-Spirit artwork](https://github.com/Yellow-Dog-Man/PrideFlags), created by ChromaShiba and released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). It is displayed in the app's shared flag frame. Multiple designs exist; this is not a claim of one universally official Two-Spirit flag.
+
+**Learn/connect:** [The Canadian Encyclopedia: Two-Spirit](https://www.thecanadianencyclopedia.ca/en/article/two-spirit).
+
+### 25. Demigender (`demigender`)
+
+**Represents:** People who experience a partial connection to a gender.
+
+**App design:** Seven mirrored grey, pale yellow, and white stripes. This is one umbrella design; individual experiences and flag variants differ.
+
+**Learn/connect:** [Demigender flag overview](https://queerintheworld.com/demigender-pride-flag/).
+
 ## Community resources in the app
 
-In every mode, Results has a **Community & accessibility resources** link beside the direct Alcohol Support destination. The same page offers **LGBTQIA+** and **Disability & accessibility** categories, using the searched country, province/state, and city without another dropdown. Community retains its palette, Pride frames, all 23 flags, and Pip-Pip's portal; its Back button uses a rainbow crescent moon. Support access never depends on the colour theme.
+In every mode, Results has a **Community & accessibility resources** link beside the direct Alcohol Support destination. The same page offers **LGBTQIA+** and **Disability & accessibility** categories, using the searched country, province/state, and city without another dropdown. Community retains its palette, Pride frames, all 25 flags, and Pip-Pip's portal; its Back button uses a rainbow crescent moon. Support access never depends on the colour theme.
 
 Disability coverage includes Canada disability benefits, the ADA National Network (US), Scope (England/Wales), People with Disability Australia, and the International Disability Alliance. No provincial/local disability directory is bundled yet. Missing coverage is stated explicitly; links are informational, not personal legal/medical advice or emergency services.
 

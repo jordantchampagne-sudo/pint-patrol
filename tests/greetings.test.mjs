@@ -23,6 +23,14 @@ test('a country with one available language stays on that greeting', () => {
   assert.deepEqual(nextCountryGreeting('Australia', english), english);
 });
 
+test('Bahamas and Bermuda flags select the available English greeting', () => {
+  for (const country of ['Bahamas', 'Bermuda']) {
+    const greeting = nextCountryGreeting(country);
+    assert.equal(greeting.code, 'en');
+    assert.deepEqual(nextCountryGreeting(country, greeting), greeting);
+  }
+});
+
 test('Japanese and Korean keep native text with romanization, which clears on another language', () => {
   const japanese = nextCountryGreeting('Japan');
   assert.match(japanese.text, /乾杯/);

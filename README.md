@@ -36,7 +36,7 @@ For ideas planned after the course submission, see the [Pint Patrol 2.0 roadmap]
 - Base URL: `https://api.openbrewerydb.org/v1`
 - Example search: [Breweries in Vancouver, Canada](https://api.openbrewerydb.org/v1/breweries?by_city=vancouver&by_country=canada)
 
-API coverage varies by location. Some region and city combinations may contain no breweries.
+API coverage varies by location. Some region and city combinations may contain no breweries. Brewery requests currently use only the first page of up to 200 records, so location choices and results can be incomplete.
 
 ## Features
 
@@ -68,7 +68,7 @@ A December 12, 2026 audit of the official 12,758-record bulk dataset identified 
 
 Light uses a pale lavender page, white cards, purple outlines/speech bubbles, teal headings and primary actions, and dark body text. This shared palette prevents Details from introducing unrelated grey/green fills. Pip-Pip's transparent header artwork is unclipped, with longer, slightly thicker holding arms.
 
-See the [Community mode and Pride flag guide](docs/MAGICK_MODE.md) for all 23 rendered flags, their represented communities, commonly cited meanings, variant notes, verified educational/community links, and a comparison of the four themes. The Pride flags are not mapped to countries or languages.
+See the [Community mode and Pride flag guide](docs/COMMUNITY_MODE.md) for all 25 rendered flags, their represented communities, commonly cited meanings, variant notes, verified educational/community links, and a comparison of the four themes. The Pride flags are not mapped to countries or languages.
 
 Every mode's Results footer links to the same **Community & accessibility resources** page, using the searched country, region, and city. Its two categories are **LGBTQIA+** and **Disability & accessibility**; Keggie Hops appears beside the disability category heading. LGBTQIA+ links include verified national coverage for Canada, the US, UK, and Australia; provincial/state entries for Alberta, BC, Ontario, and NSW; a Calgary-specific entry; and international/online communities. Disability links include Canada disability benefits, the ADA National Network, Scope (England/Wales), People with Disability Australia, and the International Disability Alliance. Missing geographic coverage is explained rather than invented. Alcohol Support stays directly accessible, separate and neutral. See the guide for the exact organisations and scope.
 
@@ -78,9 +78,9 @@ The Results screen uses a horizontal `FlatList` to display brewery cards. Users 
 
 View Details uses an eye icon and an accessible label identifying the brewery. Open Brewery DB does not supply price ranges; brewery types are not used to invent dollar-sign price ratings.
 
-Results shows Pip emerging from a magnifying-glass search symbol in every mode, without another fact ticker. "Pint Patrol" uses the shared brand accent, with "Brewery Results" beneath in normal text. Search, Results, Details, and Glossary display all 23 country flags in Light, Dark, and Classic, matched by 23 Pride flags in Community.
+Results shows Pip emerging from a magnifying-glass search symbol in every mode, without another fact ticker. "Pint Patrol" uses the shared brand accent, with "Brewery Results" beneath in normal text. Search, Results, Details, and Glossary display all 25 country flags in Light, Dark, and Classic, matched by 25 Pride flags in Community.
 
-Search places 11 flags on each side of the beer logo and one centrally below: Progress in Community, or the selected country (the first listed country before selection) otherwise. Results, Details, and Glossary wrap flags above the fixed Back-area divider. Compact Search uses smaller flag drawings to preserve the phone layout. Country, region, and Pride flag drawings use a consistent 3:2 rectangle, so some national and regional artwork is stretched rather than shown in its official proportions.
+Search places 12 flags on each side of the beer logo and one centrally below: Progress in Community, or the selected country (the first listed country before selection) otherwise. Results, Details, and Glossary wrap flags above the fixed Back-area divider. Compact Search uses smaller flag drawings to preserve the phone layout. Country, region, and Pride flag drawings use a consistent 3:2 rectangle, so some national and regional artwork is stretched rather than shown in its official proportions. The Bermuda and Bahamas flag images are sourced from [Flagpedia's free CDN](https://flagpedia.net/download/api), based on Wikimedia Commons artwork.
 
 Community uses a rainbow crescent moon in its theme selector and themed Back controls, plus rainbow lens, screen, card, badge, action, and navigation frames. Other themes have no Pride flags or rainbow frames. Alcohol Support remains neutral. The mode selector stays on Search only.
 
@@ -131,15 +131,15 @@ The Search "Pint Patrol" heading uses green accents in Dark and Light, and Class
 
 Tap Pip on Search to open an alphabetically ordered glossary of beer terms, including terms from the fact bank. Keggie's speech bubble points visitors to Pip-Pip. There is no separate menu link. The page keeps the current theme, and its fixed top Back button returns to Search without resetting filters or the current fact. Terms and definitions are bundled locally in `src/data/beerGlossary.js`; opening the glossary makes no API requests. Fact rotation pauses while the glossary is open.
 
-The glossary has all 23 flags in the fixed, full-width Back area: Pride flags in Community and country flags otherwise. Community adds a full-screen rainbow frame and rainbow-edged heading. Term cards use a restrained speech-bubble-coloured outline and themed left accent instead of a rainbow border on every entry. A Progress Pride scene beside Back fills the remaining width and shows Pip-Pip emerging from their portal, with a rainbow crescent moon at the lower right. The shared `PipScene` artwork keeps Search and Glossary consistent without adding another fact ticker. Definitions stay on solid backgrounds and the list remains scrollable.
+The glossary has all 25 flags in the fixed, full-width Back area: Pride flags in Community and country flags otherwise. Community adds a full-screen rainbow frame and rainbow-edged heading. Term cards use a restrained speech-bubble-coloured outline and themed left accent instead of a rainbow border on every entry. A Progress Pride scene beside Back fills the remaining width and shows Pip-Pip emerging from their portal, with a rainbow crescent moon at the lower right. The shared `PipScene` artwork keeps Search and Glossary consistent without adding another fact ticker. Definitions stay on solid backgrounds and the list remains scrollable.
 
 ### Brewery Details
 
 Details displays the brewery name, type, address, and phone number, without brewery photos. Names retain the API spelling and are smaller than Pint Patrol: 20 versus 24 points normally, 18 versus 20 on compact phones, and 16 versus 17 on narrow phones.
 
-"Pint Patrol" and "Brewery Details" are centred against the screen, independently of Back's width. Narrow phones use a smaller Back control; unusually narrow screens or larger accessibility text use a stacked title layout rather than overlapping navigation. Pip-Pip sits beneath Back, holding two smaller, faceless `beer-sharp` mugs with their handles aligned to their hands. The speech bubble "I got one for both of us! Cheers!" wraps beside them. Their invitation, "Tap my bubble! I know a few languages.", opens a language sheet without leaving the brewery. Compact layouts keep all 23 flags and 44-point action targets, with scrolling retained for long records or larger text.
+"Pint Patrol" and "Brewery Details" are centred against the screen, independently of Back's width. Narrow phones use a smaller Back control; unusually narrow screens or larger accessibility text use a stacked title layout rather than overlapping navigation. Pip-Pip sits beneath Back, holding two smaller, faceless `beer-sharp` mugs with their handles aligned to their hands. The speech bubble "I got one for both of us! Cheers!" wraps beside them. Their invitation, "Tap my bubble! I know a few languages.", opens a language sheet without leaving the brewery. Compact layouts keep all 25 flags and 44-point action targets, with scrolling retained for long records or larger text.
 
-The sheet shows all 23 country flags in every mode, including Community, with 44-point touch targets. Tap a flag to translate the greeting and its toast; repeat taps cycle that country's available languages. Explicit language buttons also appear for the selected country. For example, Canada cycles English/French, while Belgium cycles Dutch/French/German/English. Shared languages use the same translation rather than duplicated country-specific copies. English remains available as the original UI language, not a claim about a country's official languages. Country flags in Details' Back area also support direct taps; Pride flags remain identity decorations and do not represent languages.
+The sheet shows all 25 country flags in every mode, including Community, with 44-point touch targets. Tap a flag to translate the greeting and its toast; repeat taps cycle that country's available languages. Explicit language buttons also appear for the selected country. For example, Canada cycles English/French, while Belgium cycles Dutch/French/German/English. Bahamas and Bermuda currently offer English. Shared languages use the same translation rather than duplicated country-specific copies. English remains available as the original UI language, not a claim about a country's official languages. Country flags in Details' Back area also support direct taps; Pride flags remain identity decorations and do not represent languages.
 
 There are 17 bundled starter UI translations, not complete national or regional coverage. Japanese, Korean, and Mandarin show native text alongside romaji, romanization, and pinyin respectively, both in the bubble and sheet. The US flag offers English and Spanish. Language review is still recommended before release, especially for Gaelic copy. Translation makes no network requests, changes no brewery data, and does not translate the rest of the app. Closing the sheet retains the chosen greeting while Details remains mounted.
 
@@ -201,7 +201,7 @@ This is a solo project, not a group project.
 
 Jordan Champagne is responsible for the project proposal, design decisions, wireframes, app development, API integration, testing, documentation, repository management, and presentation.
 
-GitHub Copilot and Microsoft Copilot were used as development and drafting assistants. The project author reviewed, directed, tested, and approved the final design, source code, proposal, documentation, and feature scope.
+GitHub Copilot and Microsoft Copilot were used as development and drafting assistants. GitHub Copilot also assisted with the scripted demonstration recordings and captions. The project author directed and reviewed the design, source code, proposal, documentation, feature scope, and presentation.
 
 ## Screenshots and wireframes
 
@@ -229,7 +229,7 @@ Design notes:
 
 ### Android Community alignment regression
 
-[Original Expo Go screenshot before the alignment fix](docs/search-magick-android-alignment-before.jpg). This records the missing rainbow frames and displaced logo, Pip, and playback icons on Android, not the corrected layout. The fix replaces the unsupported `StyleSheet.absoluteFillObject` with explicit absolute positioning; the original attachment was copied unchanged.
+[Original Expo Go screenshot before the alignment fix](docs/search-community-android-alignment-before.jpg). This records the missing rainbow frames and displaced logo, Pip, and playback icons on Android, not the corrected layout. The fix replaces the unsupported `StyleSheet.absoluteFillObject` with explicit absolute positioning; the original attachment was copied unchanged.
 
 ### Phase 1 wireframes
 

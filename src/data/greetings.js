@@ -21,7 +21,9 @@ export const greetingLanguages = {
 export const countryGreetingLanguages = {
   Australia: ['en'],
   Austria: ['de', 'en'],
+  Bahamas: ['en'],
   Belgium: ['nl', 'fr', 'de', 'en'],
+  Bermuda: ['en'],
   Canada: ['en', 'fr'],
   England: ['en'],
   Finland: ['fi', 'sv', 'en'],
